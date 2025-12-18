@@ -1,0 +1,18 @@
+extends ../layout
+
+block content
+    h1= title
+    table
+        tr 
+            th id
+            th ФИО
+            th Логин
+            th Роль
+            th Блок
+        each item in users
+            tr
+                td= item.id
+                td= item.fio
+                td= item.login
+                td= item.role_label
+                td= item.is_blocked

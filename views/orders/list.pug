@@ -1,0 +1,47 @@
+extends ../layout
+
+block content
+  h1= title
+
+  if user
+    p
+      | Пользователь: #{user.login}
+
+  if can_create_orders
+    h2 Создать заказ
+    form(method='post', action='/orders/create')
+      div
+        label(for='label') Название
+        input#label(type='text', name='label', required=true)
+      div
+        label(for='id_client') Клиент
+        select#id_client(name='id_client', required=true)
+          option(value='') -- выберите --
+          each c in clients
+            option(value=c.id)= c.label
+      div
+        label(for='amount') Сумма
+        input#amount(type='number', step='0.01', name='amount')
+      div
+        button(type='submit') Создать
+
+  h2 Список заказов
+  table
+    thead
+      tr
+        th ID
+        th Название
+        th Клиент
+        th Статус
+        th Сумма
+        th
+    tbody
+      each o in orders
+        tr
+          td= o.id
+          td= o.label
+          td= o.client_label
+          td= o.status_label
+          td= o.amount
+          td
+            a(href='/orders/' + o.id) Открыть

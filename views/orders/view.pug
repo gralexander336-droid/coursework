@@ -1,0 +1,54 @@
+extends ../layout
+
+block content
+  h1= title
+
+  if order
+    p
+      b ID:
+      |  #{order.id}
+    p
+      b Название:
+      |  #{order.label}
+    p
+      b Клиент:
+      |  #{order.client_label}
+    p
+      b Статус:
+      |  #{order.status_label}
+    p
+      b Сумма:
+      |  #{order.amount}
+
+  if can_move_statuses
+    form(method='post', action='/orders/' + order.id + '/status/next')
+      button(type='submit') Следующий статус
+
+  h2 Позиции заказа
+  table
+    thead
+      tr
+        th ID
+        th Наименование
+        th Сумма
+    tbody
+      each it in items
+        tr
+          td= it.id
+          td= it.label
+          td= it.amount
+
+  if can_add_items
+    h3 Добавить позицию
+    form(method='post', action='/orders/' + order.id + '/items/add')
+      div
+        label(for='label') Наименование
+        input#label(type='text', name='label', required=true)
+      div
+        label(for='amount') Сумма
+        input#amount(type='number', step='0.01', name='amount')
+      div
+        button(type='submit') Добавить
+
+  p
+    a(href='/orders') Назад к списку

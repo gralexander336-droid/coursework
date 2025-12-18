@@ -1,0 +1,44 @@
+extends ../layout
+
+block content
+  h1= title
+
+  if user
+    p
+      | Пользователь: #{user.login}
+
+  h2 Добавить платеж
+  form(method='post', action='/payments/add')
+    div
+      label(for='id_order') Заказ
+      select#id_order(name='id_order', required=true)
+        option(value='') -- выберите --
+        each o in orders
+          option(value=o.id)= o.label
+    div
+      label(for='id_payment_type') Тип оплаты
+      select#id_payment_type(name='id_payment_type', required=true)
+        option(value='') -- выберите --
+        each t in paymentTypes
+          option(value=t.id)= t.label
+    div
+      label(for='amount') Сумма
+      input#amount(type='number', step='0.01', name='amount', required=true)
+    div
+      button(type='submit') Добавить
+
+  h2 Список платежей
+  table
+    thead
+      tr
+        th ID
+        th Заказ
+        th Тип
+        th Сумма
+    tbody
+      each p in payments
+        tr
+          td= p.id
+          td= p.order_label
+          td= p.type_label
+          td= p.amount
